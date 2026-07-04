@@ -94,14 +94,14 @@
     },
     "dependencies": {
       "type": "array",
-      "description": "Projects this project uses. Dependencies participate in the traceability chain: the compiler expects entries to link across the boundary and warns on coverage gaps.",
+      "description": "Projects this project uses, declared by source repository URL. Dependencies participate in the traceability chain: the compiler expects entries to link across the boundary and warns on coverage gaps.",
       "items": { "$ref": "#/$defs/projectRef" },
       "minItems": 1,
       "uniqueItems": true
     },
     "references": {
       "type": "array",
-      "description": "Registries and external sources this project cites. References are traceability leaves: the compiler resolves links to them but expects no deeper chain.",
+      "description": "Registries and external sources this project cites, declared by published-site URL. References are traceability leaves: the compiler resolves links to them but expects no deeper chain.",
       "items": { "$ref": "#/$defs/projectRef" },
       "minItems": 1,
       "uniqueItems": true
@@ -150,11 +150,12 @@
         "url": {
           "type": "string",
           "format": "uri",
-          "description": "Repository or published site URL."
+          "description": "Repository or published site URL. The declaring field implies the form: dependencies carry repository URLs, references carry published-site URLs."
         },
         "version": {
           "type": "string",
-          "description": "Version of the referenced project."
+          "description": "Version intent for the referenced project. An exact tag is a frozen baseline (always resolve to this tag); a branch name tracks that branch's head; when absent, tools auto-resolve to the latest semver release tag, falling back to the default-branch head.",
+          "examples": ["v2.1.0", "main"]
         },
         "name": {
           "type": "string",
