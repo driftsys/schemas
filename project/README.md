@@ -61,11 +61,25 @@ Validate early so downstream logic stays predictable.
 
 Each entry in `process`, `dependencies`, and `references` has this shape:
 
-| Path      | Type         | Required | Description                       |
-| --------- | ------------ | -------- | --------------------------------- |
-| `url`     | string (uri) | yes      | Repository or published site URL  |
-| `version` | string       |          | Version of the referenced project |
-| `name`    | string       |          | Short display name                |
+| Path      | Type         | Required | Description                      |
+| --------- | ------------ | -------- | -------------------------------- |
+| `url`     | string (uri) | yes      | Repository or published site URL |
+| `version` | string       |          | Version intent (see below)       |
+| `name`    | string       |          | Short display name               |
+
+The `url` form follows the declaring field: `dependencies` entries carry source
+repository URLs, `references` entries carry published-site URLs.
+
+#### Version intent
+
+`version` declares intent, not a resolved pin. Tools that pin references (for
+example via a lockfile) resolve the intent to an exact state:
+
+| Declared value       | Intent                                                          |
+| -------------------- | --------------------------------------------------------------- |
+| Exact tag (`v2.1.0`) | Frozen baseline — always resolve to this tag                    |
+| Branch name (`main`) | Track head — re-resolution follows the branch                   |
+| Absent               | Auto mode — latest semver release tag, else default-branch head |
 
 ### Category values (examples)
 
@@ -104,11 +118,12 @@ Three fields declare project-level relationships:
 - **`process`** — governance. Process projects define entry types, attributes,
   constraints, and policies. Multiple processes supported; constraints
   accumulate (most restrictive wins).
-- **`dependencies`** — consumption. Projects this project needs. The compiler
-  expects entries to link across the boundary and warns on coverage gaps.
-- **`references`** — citation. External registries and standards. References are
-  traceability leaves — the compiler resolves links to them but expects no
-  deeper chain.
+- **`dependencies`** — consumption. Projects this project needs, declared by
+  source repository URL. The compiler expects entries to link across the
+  boundary and warns on coverage gaps.
+- **`references`** — citation. External registries and standards, declared by
+  published-site URL. References are traceability leaves — the compiler resolves
+  links to them but expects no deeper chain.
 
 ## Failure Modes
 
