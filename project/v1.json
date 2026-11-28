@@ -150,7 +150,7 @@
         "url": {
           "type": "string",
           "format": "uri",
-          "description": "Repository or published site URL. The declaring field implies the form: dependencies carry repository URLs, references carry published-site URLs. In dependencies only, MarkSpec intentionally also accepts local paths (relative, absolute, or Windows drive paths) and scp-style Git locations such as git@github.com:acme/demo.git; this schema requires a URI."
+          "description": "Repository or published site URL. The declaring field implies the form: dependencies carry repository URLs, references carry published-site URLs. In dependencies only, MarkSpec intentionally also accepts local paths (relative paths starting with ./ or ../, absolute paths, or Windows drive paths) and scp-style Git locations such as git@github.com:acme/demo.git; this schema requires a URI."
         },
         "version": {
           "type": "string",
