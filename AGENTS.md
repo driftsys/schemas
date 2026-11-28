@@ -88,7 +88,7 @@ before submitting a PR to catch lint and test failures early.
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) format:
 `feat:`, `fix:`, `docs:`, `chore:`, etc. Enforced by the `commit-msg` hook
-(git-std) and validated by `convco` in CI on pull requests.
+(git-std) and validated by `git std lint --range` in CI on pull requests.
 
 ## Git Hooks
 
@@ -103,8 +103,8 @@ after cloning or creating a worktree (`git worktree add`).
 Two GitHub Actions workflows:
 
 - **CI** (`ci.yaml`) — runs on push to main and PRs. Jobs: lint, test, build,
-  convco (conventional commit check on PRs). Gate job fails if any required job
-  fails.
+  commits (git-std conventional commit check on PRs). Gate job fails if any
+  required job fails.
 - **Deploy** (`deploy.yaml`) — runs on `v*` tag push or manual dispatch. Builds
   site, deploys to GitHub Pages, verifies published URLs.
 
