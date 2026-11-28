@@ -81,6 +81,25 @@ example via a lockfile) resolve the intent to an exact state:
 | Branch name (`main`) | Track head — re-resolution follows the branch                   |
 | Absent               | Auto mode — latest semver release tag, else default-branch head |
 
+### MarkSpec loader differences
+
+MarkSpec deliberately applies these exceptions when loading `project.yaml`:
+
+- It rejects an empty project `version`, although the schema accepts it.
+- It converts a numeric YAML project `version` to a string with a warning,
+  although the schema rejects numbers.
+- In `dependencies` and `references`, a projectRef `name` must match
+  `^[A-Za-z0-9][A-Za-z0-9._-]*$` because it is used as a cache-directory name.
+  The schema accepts any string.
+- In `dependencies` only, a projectRef `url` may also be a relative or absolute
+  local path, a Windows drive path, or a scp-style Git location such as
+  `git@github.com:acme/demo.git`. The schema requires a URI. References still
+  require a URI.
+
+These differences are also recorded in the schema field descriptions so an
+editor can explain why its validation differs from the MarkSpec loader. MarkSpec
+tests these exceptions alongside its schema/loader parity tests.
+
 ### Category values (examples)
 
 Values are informative and may be defined by a process project. Common values

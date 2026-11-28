@@ -19,7 +19,7 @@
     },
     "version": {
       "type": "string",
-      "description": "Canonical version. Single source of truth — all ecosystem version files are derived from this value.",
+      "description": "Canonical version. Single source of truth — all ecosystem version files are derived from this value. MarkSpec intentionally rejects an empty string and accepts a numeric YAML version by converting it to a string with a warning; this schema accepts empty strings and rejects numbers.",
       "examples": ["1.4.2", "0.1.0", "2026.03.1"]
     },
     "category": {
@@ -150,7 +150,7 @@
         "url": {
           "type": "string",
           "format": "uri",
-          "description": "Repository or published site URL. The declaring field implies the form: dependencies carry repository URLs, references carry published-site URLs."
+          "description": "Repository or published site URL. The declaring field implies the form: dependencies carry repository URLs, references carry published-site URLs. In dependencies only, MarkSpec intentionally also accepts local paths (relative, absolute, or Windows drive paths) and scp-style Git locations such as git@github.com:acme/demo.git; this schema requires a URI."
         },
         "version": {
           "type": "string",
@@ -159,7 +159,7 @@
         },
         "name": {
           "type": "string",
-          "description": "Short display name for this reference."
+          "description": "Short display name for this reference. In dependencies and references, MarkSpec intentionally requires a safe cache-directory name matching ^[A-Za-z0-9][A-Za-z0-9._-]*$; this schema accepts any string."
         }
       }
     }
